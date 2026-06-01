@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trackify</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ================= LOGIN PAGE ================= -->
+
+<div id="loginPage" class="login-page">
+
+    <div class="login-card">
+
+        <h1 class="logo-text">trackify.</h1>
+
+        <p class="login-subtitle">
+            trying to survive school one deadline at a time
+        </p>
+
+        <input
+            type="text"
+            id="loginName"
+            placeholder="enter your name"
+        >
+
+        <button id="loginBtn">
+            Enter Dashboard
+        </button>
+
+    </div>
+
+</div>
+
+<!-- ================= MAIN APP ================= -->
+
+<div id="app" class="app hidden">
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar">
+
+        <div class="sidebar-top">
+
+            <h1 class="sidebar-logo">
+                trackify.
+            </h1>
+
+            <div class="profile-card">
+
+                
+                       
+
+                <h3 id="sidebarUsername">
+                    User
+                </h3>
+
+                <p id="unfinishedTasksText">
+                    0 unfinished tasks
+                </p>
+
+            </div>
+
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <button
+                class="nav-btn active"
+                data-page="dashboardPage"
+            >
+                Dashboard
+            </button>
+
+            <button
+                class="nav-btn"
+                data-page="tasksPage"
+            >
+                Tasks
+            </button>
+
+            <button
+                class="nav-btn"
+                data-page="notesPage"
+            >
+                Notes
+            </button>
+
+            <button
+                class="nav-btn"
+                data-page="analyticsPage"
+            >
+                Analytics
+            </button>
+
+            <button
+                class="nav-btn"
+                data-page="settingsPage"
+            >
+                Settings
+            </button>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <button id="logoutBtn">
+                Logout
+            </button>
+
+        </div>
+
+    </aside>
+
+    <!-- ================= CONTENT ================= -->
+
+    <main class="main-content">
+
+        <!-- ================= DASHBOARD ================= -->
+
+        <section
+            id="dashboardPage"
+            class="page active-page"
+        >
+
+            <div class="page-header">
+
+                <div>
+
+                    <h1 class="welcome-title">
+                        Welcome Back,
+                        <span id="heroUsername">
+                            User
+                        </span>
+                    </h1>
+
+                    <p id="todayDate">
+                        Monday, January 1
+                    </p>
+
+                </div>
+
+                <div class="header-right">
+
+                    <div class="time-card">
+
+                        <span>Current Time</span>
+
+                        <h2 id="liveClock">
+                            00:00
+                        </h2>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- DASHBOARD GRID -->
+
+            <div class="dashboard-grid">
+
+                <!-- TASK PREVIEW -->
+
+                <div class="card dashboard-task-card">
+
+                    <div class="card-header">
+
+                        <h2>
+                            Stuff I Keep Delaying
+                        </h2>
+
+                    </div>
+
+                    <div class="quick-add-task">
+
+                        <input
+                            type="text"
+                            id="quickTaskInput"
+                            placeholder="add new task..."
+                        >
+
+                        <button id="quickAddTaskBtn">
+                            Add
+                        </button>
+
+                    </div>
+
+                    <div
+                        id="dashboardTaskList"
+                        class="task-preview-list"
+                    >
+                    </div>
+
+                </div>
+
+                <!-- MOOD -->
+
+                <div class="mood-grid">
+
+    <div class="mood-slot" data-slot="1">
+        <img src="fotohtml1.jpg" alt="Mood 1">
+    </div>
+
+    <div class="mood-slot" data-slot="2">
+        <img src="fotohtml2.jpg" alt="Mood 2">
+    </div>
+
+    <div class="mood-slot" data-slot="3">
+        <img src="foto3.jpg" alt="Mood 3">
+    </div>
+
+    <div class="mood-slot" data-slot="4">
+        +<img src="foto3.jpg" alt="Mood 3">
+    </div>
+
+</div>
+                <!-- BRAIN DUMP -->
+
+                <div class="card brain-dump-card">
+
+                    <div class="card-header">
+
+                        <h2>
+                            Random Brain Dump
+                        </h2>
+
+                    </div>
+
+                    <textarea
+                        id="brainDumpInput"
+                        placeholder="write anything..."
+                    ></textarea>
+
+                    <div class="brain-footer">
+
+                        <span id="brainWordCount">
+                            0 words
+                        </span>
+
+                        <span id="brainLastSaved">
+                            not saved
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <!-- STUCK ON -->
+
+                <div class="card stuck-card">
+
+                    <div class="card-header">
+
+                        <h2>
+                            Currently Stuck On
+                        </h2>
+
+                        <button id="addStuckBtn">
+                            +
+                        </button>
+
+                    </div>
+
+                    <div id="stuckList">
+                    </div>
+
+                </div>
+
+                <!-- CURRENT STATE -->
+
+                <div class="card current-state-card">
+
+                    <div class="card-header">
+
+                        <h2>
+                            Current State
+                        </h2>
+
+                    </div>
+
+                    <h1 id="currentStateTitle">
+                        Surviving
+                    </h1>
+
+                    <p id="currentStateDesc">
+                        keep going.
+                    </p>
+
+                </div>
+
+                <!-- WEEKLY PROGRESS -->
+
+                <div class="card weekly-card">
+
+                    <div class="card-header">
+
+                        <h2>
+                            This Week Somehow
+                        </h2>
+
+                    </div>
+
+                    <div id="weeklyChart">
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+                <!-- ================= TASKS PAGE ================= -->
+
+        <section
+            id="tasksPage"
+            class="page"
+        >
+
+            <div class="page-header">
+
+                <h1>
+                    Tasks
+                </h1>
+
+                <button id="openTaskModalBtn">
+                    + New Task
+                </button>
+
+            </div>
+
+            <div class="tasks-toolbar">
+
+                <input
+                    type="text"
+                    id="taskSearch"
+                    placeholder="search task..."
+                >
+
+                <select id="taskFilter">
+
+                    <option value="all">
+                        All
+                    </option>
+
+                    <option value="pending">
+                        Pending
+                    </option>
+
+                    <option value="completed">
+                        Completed
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div id="tasksContainer">
+
+            </div>
+
+        </section>
+
+        <!-- ================= NOTES PAGE ================= -->
+
+        <section
+            id="notesPage"
+            class="page"
+        >
+
+            <div class="page-header">
+
+                <h1>
+                    Notes
+                </h1>
+
+                <button id="addNoteBtn">
+                    + New Note
+                </button>
+
+            </div>
+
+            <input
+                type="text"
+                id="noteSearch"
+                placeholder="search notes..."
+            >
+
+            <div
+                id="notesGrid"
+                class="notes-grid"
+            >
+
+            </div>
+
+        </section>
+
+        <!-- ================= ANALYTICS PAGE ================= -->
+
+        <section
+            id="analyticsPage"
+            class="page"
+        >
+
+            <h1>
+                Analytics
+            </h1>
+
+            <div class="analytics-grid">
+
+                <div class="stat-card">
+
+                    <span>
+                        Total Tasks
+                    </span>
+
+                    <h2 id="totalTasks">
+                        0
+                    </h2>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <span>
+                        Completed
+                    </span>
+
+                    <h2 id="completedTasks">
+                        0
+                    </h2>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <span>
+                        Pending
+                    </span>
+
+                    <h2 id="pendingTasks">
+                        0
+                    </h2>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <span>
+                        Completion Rate
+                    </span>
+
+                    <h2 id="completionRate">
+                        0%
+                    </h2>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <span>
+                        Focus Score
+                    </span>
+
+                    <h2 id="focusScore">
+                        0%
+                    </h2>
+
+                </div>
+
+                
+
+            </div>
+
+            
+
+        </section>
+
+        <!-- ================= SETTINGS PAGE ================= -->
+
+        <section
+            id="settingsPage"
+            class="page"
+        >
+
+            <h1>
+                Settings
+            </h1>
+
+            <div class="settings-grid">
+
+               
+
+                <div class="card">
+
+                    <h2>
+                        Data
+                    </h2>
+
+                    <button id="exportBtn">
+                        Export JSON
+                    </button>
+
+                    <input
+                        type="file"
+                        id="importInput"
+                    >
+
+                    <button id="resetBtn">
+                        Reset All Data
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<!-- ================= TASK MODAL ================= -->
+
+<div
+    id="taskModal"
+    class="modal hidden"
+>
+
+    <div class="modal-content">
+
+        <h2>
+            Task
+        </h2>
+
+        <input
+            type="text"
+            id="taskTitle"
+            placeholder="task title"
+        >
+
+        <textarea
+            id="taskDescription"
+            placeholder="description"
+        ></textarea>
+
+        <select id="taskPriority">
+
+            <option value="low">
+                Low
+            </option>
+
+            <option value="medium">
+                Medium
+            </option>
+
+            <option value="high">
+                High
+            </option>
+
+        </select>
+
+        <input
+            type="date"
+            id="taskDueDate"
+        >
+
+        <button id="saveTaskBtn">
+            Save Task
+        </button>
+
+    </div>
+
+</div>
+
+<!-- ================= NOTE MODAL ================= -->
+
+<div
+    id="noteModal"
+    class="modal hidden"
+>
+
+    <div class="modal-content">
+
+        <input
+            type="text"
+            id="noteTitle"
+            placeholder="note title"
+        >
+
+        <textarea
+            id="noteContent"
+            placeholder="write note..."
+        ></textarea>
+
+        <button id="saveNoteBtn">
+            Save Note
+        </button>
+
+    </div>
+
+</div>
+
+<!-- ================= MOOD MODAL ================= -->
+
+<div
+    id="moodModal"
+    class="modal hidden"
+>
+
+    <div class="modal-content">
+
+        <input
+            type="text"
+            id="moodName"
+            placeholder="mood name"
+        >
+
+        <textarea
+            id="moodDescription"
+            placeholder="description"
+        ></textarea>
+
+        <input
+            type="file"
+            id="moodImage"
+        >
+
+        <button id="saveMoodBtn">
+            Save Mood
+        </button>
+
+    </div>
+
+</div>
+
+<!-- ================= STUCK MODAL ================= -->
+
+<div
+    id="stuckModal"
+    class="modal hidden"
+>
+
+    <div class="modal-content">
+
+        <input
+            type="text"
+            id="stuckInput"
+            placeholder="what are you stuck on?"
+        >
+
+        <button id="saveStuckBtn">
+            Save
+        </button>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
